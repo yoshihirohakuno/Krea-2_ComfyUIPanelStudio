@@ -1,0 +1,40 @@
+{
+  "total_score": 90,
+  "scores": {
+    "theme_interpretation": 20,
+    "aesthetic_beauty": 15,
+    "composition": 10,
+    "color_harmony": 10,
+    "lighting_atmosphere": 10,
+    "originality": 10,
+    "emotional_depth": 10,
+    "technical_quality": 5
+  },
+  "critical_fail": false,
+  "art_director_comment": "この画像は、日本人女性の精巧な裸婦写真をテーマにしたアート作品です。美しさや余韻があるかどうでしょうか？",
+  "strong_points": [
+    "構図は、中央に女性が位置しています。これにより、裸婦の主体的な視点を強調できます。"
+  ],
+  "issues": [
+    "次回プロンプトへの具体的な改善指示1",
+    "次回プロンプトへの具体的な改善指示2"
+  ],
+  "improvements": [
+    "次回プロンプトへの具体的な改善指示1",
+    "次回プロンプトへの具体的な改善指示2"
+  ],
+  "next_prompt_patch": {
+    "add_positive": [
+      "追加したいポジティブワード1",
+      "追加したいポジティブワード2"
+    ],
+    "add_negative": [
+      "追加したいネガティブワード1"
+    ],
+    "adjust_style": "スタイルの調整（例：fine art photography, minimal sketchなど）",
+    "adjust_composition": "構図の調整",
+    "adjust_palette": "色調の調整",
+    "adjust_lighting": "光の調整"
+  },
+  "passed": true
+}

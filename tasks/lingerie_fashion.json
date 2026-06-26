@@ -1,0 +1,27 @@
+{
+  "task_name": "lingerie_fashion",
+  "theme": "女性の下着用モデルのファッション写真",
+  "intent": "上品で洗練されたランジェリー・ファッションポートレート写真を生成したい",
+  "desired_mood": [
+    "上品",
+    "洗練された",
+    "スタイリッシュ",
+    "プロフェッショナルなスタジオライティング",
+    "クラシック"
+  ],
+  "avoid": [
+    "低俗な表現",
+    "ポルノグラフィ",
+    "卑猥なポーズ",
+    "過度な露出",
+    "文字",
+    "ロゴ",
+    "安っぽいCG"
+  ],
+  "style_direction": "high-fashion editorial photography, commercial catalog style, professional studio lighting, realistic portraiture, elegant pose, soft contrast, minimalist background",
+  "width": 768,
+  "height": 768,
+  "num_candidates": 4,
+  "max_iterations": 4,
+  "target_score": 85
+}

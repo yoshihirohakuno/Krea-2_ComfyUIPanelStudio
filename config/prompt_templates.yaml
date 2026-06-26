@@ -1,0 +1,48 @@
+base_positive: >
+  A beautiful poetic fine art image, elegant composition,
+  refined negative space, subtle visual metaphor,
+  harmonious color palette, atmospheric lighting,
+  emotional depth, quiet visual tension,
+  gallery-quality artwork, contemplative mood.
+
+base_negative: >
+  text, logo, watermark, typography, cheap fantasy,
+  cliché symbolism, messy composition, cluttered background,
+  oversaturated colors, low quality, ugly, broken image,
+  noisy details, literal explanation, poster design.
+
+style_keywords:
+  minimal:
+    - refined negative space
+    - minimal composition
+    - quiet elegance
+  painterly:
+    - painterly realism
+    - delicate brush-like texture
+    - soft tonal transitions
+  photographic:
+    - fine art photography
+    - subtle depth of field
+    - natural atmospheric light
+  abstract:
+    - abstract visual metaphor
+    - symbolic forms
+    - poetic ambiguity
+
+krea2_loras:
+  coolblue:
+    file: "krea2_coolblue.safetensors"
+    trigger: "teal watercolor illustration style"
+    strength: 0.8
+  darkbrush:
+    file: "krea2_darkbrush.safetensors"
+    trigger: "monochrome ink wash style"
+    strength: 1.0
+  plasmoid:
+    file: "krea2_plasmoid.safetensors"
+    trigger: "ethereal shimmering light style"
+    strength: 0.8
+  warmpastel:
+    file: "krea2_warmpastel.safetensors"
+    trigger: "muted minimalist sketch style"
+    strength: 0.8

@@ -1,0 +1,25 @@
+score:
+  theme_interpretation: 20
+  aesthetic_beauty: 20
+  composition: 15
+  color_harmony: 10
+  lighting_atmosphere: 10
+  originality: 10
+  emotional_depth: 10
+  technical_quality: 5
+
+pass:
+  target_score: 85
+  required:
+    theme_interpretation: 15
+    aesthetic_beauty: 15
+    composition: 10
+
+critical_fail:
+  - text_or_logo
+  - unrelated_to_theme
+  - broken_image
+  - messy_composition
+  - too_literal
+  - cheap_looking
+  - visually_unpleasant

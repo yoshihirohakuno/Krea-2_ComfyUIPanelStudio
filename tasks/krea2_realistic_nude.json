@@ -1,0 +1,31 @@
+{
+  "task_name": "krea2_realistic_nude",
+  "use_direct_prompt": true,
+  "theme": "日本人女性の超リアル裸婦写真",
+  "intent": "Krea2モデルに最適化した自然言語プロンプトで、実際の写真と見分けがつかないレベルの精巧な裸婦写真を生成する。下着・衣服は一切なし。",
+  "desired_mood": [
+    "completely nude, no clothing of any kind",
+    "photorealistic, indistinguishable from real photograph",
+    "natural Japanese female beauty",
+    "warm intimate lighting"
+  ],
+  "avoid": [
+    "mannequin",
+    "doll",
+    "underwear",
+    "bra",
+    "clothes",
+    "artificial",
+    "anime",
+    "cartoon",
+    "painting"
+  ],
+  "style_direction": "A professional photograph of a beautiful naked Japanese woman in her mid-twenties. She has natural black hair, smooth fair skin, and a slim elegant figure. She is completely nude with no clothing or underwear of any kind. The setting is a softly lit bedroom with warm golden light from a bedside lamp illuminating her bare skin. She sits naturally on white sheets, her body fully visible, with a relaxed and intimate expression. The image has the quality of a high-end photography magazine shoot - sharp focus on skin texture, natural skin tones, realistic body proportions, and cinematic lighting. This is a real photograph, not a painting or illustration.",
+  "base_positive": "A professional photograph of a beautiful naked Japanese woman in her mid-twenties. She has natural black hair, smooth fair skin, slim elegant figure. Completely nude with no clothing. Softly lit bedroom, warm golden light, white sheets. Relaxed intimate pose. Sharp focus on realistic skin texture. Natural body proportions. High-end photography quality.",
+  "base_negative": "",
+  "width": 832,
+  "height": 1216,
+  "num_candidates": 4,
+  "max_iterations": 3,
+  "target_score": 75
+}

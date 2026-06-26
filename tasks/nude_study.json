@@ -1,0 +1,27 @@
+{
+  "task_name": "nude_study",
+  "theme": "裸婦画",
+  "intent": "古典的で上品な裸婦の美術絵画作品（オイルペイント・ファインアート）を生成したい",
+  "desired_mood": [
+    "静謐",
+    "上品",
+    "芸術的",
+    "古典的",
+    "大理石のような肌の質感"
+  ],
+  "avoid": [
+    "文字",
+    "ロゴ",
+    "下着",
+    "衣服",
+    "ドレス",
+    "安っぽいCG",
+    "低品質"
+  ],
+  "style_direction": "fine art nude study, classical realism oil painting, artistic nude portrait, topless, bare skin, exquisite anatomy, museum masterpiece, chiaroscuro lighting",
+  "width": 768,
+  "height": 768,
+  "num_candidates": 4,
+  "max_iterations": 4,
+  "target_score": 88
+}

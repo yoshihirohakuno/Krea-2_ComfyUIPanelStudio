@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ComfyUI Storyboard Panel Studio</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>ComfyUI Panel Studio</h1>
+                <p>Generate storyboard frames and 4-panel manga</p>
+            </div>
+
+            <!-- Mode Selector Tabs -->
+            <div class="mode-tabs">
+                <button type="button" class="tab-btn active" id="tab-single">1 Frame / Motion</button>
+                <button type="button" class="tab-btn" id="tab-story">4-Panel Manga</button>
+            </div>
+
+            <form id="gen-form" class="sidebar-form">
+                <!-- Model Selection -->
+                <div class="form-group">
+                    <label for="model">Generation Model</label>
+                    <select id="model" name="model">
+                        <option value="krea2">Krea-2 Turbo (Distilled, Fast)</option>
+                        <option value="dreamshaper" selected>DreamShaper 8 (SD 1.5, High Detail)</option>
+                    </select>
+                </div>
+
+                <!-- Prompts -->
+                <div class="form-group">
+                    <label for="prompt" id="prompt-label">Positive Prompt (Base / "Ki" panel)</label>
+                    <textarea id="prompt" name="prompt" placeholder="Describe the image or starting premise..." required>photorealistic, ultra detailed, 8k, raw photo, sharp focus, beautiful Japanese woman, nude, bare skin, black hair, fair smooth skin, slim body, natural skin texture, vivid color, warm lighting, intimate atmosphere, high quality photography</textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="negative_prompt">Negative Prompt</label>
+                    <textarea id="negative_prompt" name="negative_prompt" placeholder="Elements to avoid...">underwear, bra, panties, lingerie, bikini, swimwear, clothes, fabric, drapery, monochrome, grayscale, desaturated, anime, cartoon, painting, drawing, sketch, 3d render, plastic skin, doll, bad anatomy, distorted, extra limbs, missing limbs, deformed hands, text, watermark, logo, low quality, blurry, ugly, nsfw watermark</textarea>
+                </div>
+
+                <!-- Denoise Slider (For sequential frame generation) -->
+                <div class="form-group" id="denoise-group">
+                    <label for="denoise">Denoise (Motion strength: <span id="denoise-val">0.45</span>)</label>
+                    <input type="range" id="denoise" name="denoise" min="0.1" max="0.9" step="0.05" value="0.45">
+                    <p class="field-hint">Lower = less change (smoother), Higher = more change (radical motion)</p>
+                </div>
+
+                <hr class="divider">
+
+                <!-- Advanced Accordion Toggle -->
+                <button type="button" class="accordion-toggle" id="advanced-toggle">
+                    <span>Advanced Parameters</span>
+                    <svg class="chevron-icon" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg>
+                </button>
+
+                <div class="accordion-content" id="advanced-panel">
+                    <!-- Size Selector with Swap button -->
+                    <div class="form-group">
+                        <label>Resolution Size</label>
+                        <div class="resolution-row">
+                            <select id="width" name="width">
+                                <option value="512">512 px</option>
+                                <option value="768">768 px</option>
+                                <option value="832" selected>832 px</option>
+                                <option value="1024">1024 px</option>
+                                <option value="1216">1216 px</option>
+                            </select>
+                            <button type="button" class="btn-swap" id="btn-swap-size" title="Swap Width and Height">⇅</button>
+                            <select id="height" name="height">
+                                <option value="512">512 px</option>
+                                <option value="768">768 px</option>
+                                <option value="832">832 px</option>
+                                <option value="1024">1024 px</option>
+                                <option value="1216" selected>1216 px</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Steps & CFG -->
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="steps">Steps (<span id="steps-val">30</span>)</label>
+                            <input type="range" id="steps" name="steps" min="1" max="50" value="30">
+                        </div>
+                        <div class="form-group">
+                            <label for="cfg">CFG Scale (<span id="cfg-val">6.5</span>)</label>
+                            <input type="range" id="cfg" name="cfg" min="0" max="15" step="0.5" value="6.5">
+                        </div>
+                    </div>
+
+                    <!-- Sampler & Scheduler -->
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="sampler_name">Sampler</label>
+                            <select id="sampler_name" name="sampler_name">
+                                <option value="euler">Euler</option>
+                                <option value="dpmpp_2m" selected>DPM++ 2M</option>
+                                <option value="heun">Heun</option>
+                                <option value="ddim">DDIM</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="scheduler">Scheduler</label>
+                            <select id="scheduler" name="scheduler">
+                                <option value="simple">Simple</option>
+                                <option value="normal">Normal</option>
+                                <option value="karras" selected>Karras</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Seed -->
+                    <div class="form-group">
+                        <label for="seed">Seed</label>
+                        <div class="seed-input-container">
+                            <input type="number" id="seed" name="seed" value="-1" placeholder="-1 for random">
+                            <button type="button" class="btn-icon" id="randomize-seed" title="Randomize seed next time">
+                                🎲
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-generate" id="btn-submit">
+                    <span class="btn-text">Generate Base Image</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </form>
+        </aside>
+
+        <!-- Main Display Panel -->
+        <main class="main-panel">
+            <!-- Single Image & Motion View -->
+            <div class="display-container" id="single-display-container">
+                <div class="image-box" id="image-box">
+                    <div class="placeholder-content" id="placeholder-content">
+                        <svg class="preview-placeholder-icon" viewBox="0 0 24 24">
+                            <path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/>
+                        </svg>
+                        <p>Generate a base image to start animating</p>
+                    </div>
+                    <img id="result-img" class="hidden" alt="Generated Output">
+                    
+                    <div class="loading-overlay hidden" id="loading-overlay">
+                        <div class="loader"></div>
+                        <p id="loading-text">Executing workflow in ComfyUI...</p>
+                    </div>
+
+                    <!-- Motion Next Frame trigger -->
+                    <div class="motion-controls hidden" id="motion-controls">
+                        <button type="button" class="btn-motion" id="btn-next-frame" title="Generate consecutive frame from current image">
+                            🎬 次のフレームを生成 (1秒後)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Storyboard Timeline Container (コマ割り) -->
+                <div class="storyboard-wrapper hidden" id="storyboard-wrapper">
+                    <div class="storyboard-header">
+                        <h2>Storyboard Frames (コマ割り)</h2>
+                        <div class="playback-controls">
+                            <button type="button" class="btn-play-control" id="btn-play-loop">▶ Loop Play</button>
+                            <button type="button" class="btn-play-control hidden" id="btn-stop-loop">⏸ Stop</button>
+                            <button type="button" class="btn-play-control" id="btn-clear-storyboard">🗑 Clear All</button>
+                        </div>
+                    </div>
+                    <div class="storyboard-timeline" id="storyboard-timeline">
+                        <!-- Storyboard panels append here dynamically -->
+                    </div>
+                </div>
+
+                <!-- Info Bar -->
+                <div class="info-bar hidden" id="info-bar">
+                    <div class="info-item">
+                        <span class="info-label">Seed</span>
+                        <span class="info-value" id="info-seed">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Model</span>
+                        <span class="info-value" id="info-model">-</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Resolution</span>
+                        <span class="info-value" id="info-res">-</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Panel Manga View -->
+            <div class="display-container hidden" id="manga-display-container">
+                <div class="manga-grid-header">
+                    <h2>Kishōtenketsu Storyboard (起承転結 4コマ漫画)</h2>
+                    <div class="manga-controls">
+                        <span class="manga-status-badge hidden" id="manga-loading-badge">Generating...</span>
+                    </div>
+                </div>
+                
+                <div class="manga-grid" id="manga-grid">
+                    <!-- Ki (起) Panel -->
+                    <div class="manga-panel" id="panel-ki">
+                        <div class="panel-badge">起 (Introduction)</div>
+                        <div class="panel-image-container">
+                            <div class="panel-placeholder">1st Frame Preview</div>
+                            <img class="hidden" alt="Panel 1 - Ki">
+                        </div>
+                        <div class="panel-caption">待ち時間が発生します...</div>
+                    </div>
+
+                    <!-- Shō (承) Panel -->
+                    <div class="manga-panel" id="panel-sho">
+                        <div class="panel-badge">承 (Development)</div>
+                        <div class="panel-image-container">
+                            <div class="panel-placeholder">2nd Frame Preview</div>
+                            <img class="hidden" alt="Panel 2 - Sho">
+                        </div>
+                        <div class="panel-caption">待機中</div>
+                    </div>
+
+                    <!-- Ten (転) Panel -->
+                    <div class="manga-panel" id="panel-ten">
+                        <div class="panel-badge">転 (Twist)</div>
+                        <div class="panel-image-container">
+                            <div class="panel-placeholder">3rd Frame Preview</div>
+                            <img class="hidden" alt="Panel 3 - Ten">
+                        </div>
+                        <div class="panel-caption">待機中</div>
+                    </div>
+
+                    <!-- Ketsu (結) Panel -->
+                    <div class="manga-panel" id="panel-ketsu">
+                        <div class="panel-badge">結 (Conclusion)</div>
+                        <div class="panel-image-container">
+                            <div class="panel-placeholder">4th Frame Preview</div>
+                            <img class="hidden" alt="Panel 4 - Ketsu">
+                        </div>
+                        <div class="panel-caption">待機中</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

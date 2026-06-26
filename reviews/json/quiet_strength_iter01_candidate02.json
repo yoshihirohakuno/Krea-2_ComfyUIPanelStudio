@@ -1,0 +1,40 @@
+{
+  "total_score": 74,
+  "passed": false,
+  "scores": {
+    "theme_interpretation": 16,
+    "aesthetic_beauty": 16,
+    "composition": 9,
+    "color_harmony": 9,
+    "lighting_atmosphere": 6,
+    "originality": 8,
+    "emotional_depth": 7,
+    "technical_quality": 3
+  },
+  "critical_fail": false,
+  "art_director_comment": "A mock critique for the theme '静けさの中にある強さ'. The visual components represent standard aesthetic layouts, but require refinement to meet the target quality.",
+  "strong_points": [
+    "Muted palette feels elegant",
+    "Lighting has soft transitions"
+  ],
+  "issues": [
+    "Composition is slightly cluttered",
+    "Symbolism is somewhat cliché"
+  ],
+  "improvements": [
+    "Refine the composition rule and leave more negative space."
+  ],
+  "next_prompt_patch": {
+    "add_positive": [
+      "minimal composition with refined negative space"
+    ],
+    "add_negative": [
+      "literal depiction",
+      "cluttered composition"
+    ],
+    "adjust_style": "fine art painting style",
+    "adjust_composition": "refined minimalist composition with negative space",
+    "adjust_palette": "harmonious muted palette",
+    "adjust_lighting": "soft diffused light with delicate shadows"
+  }
+}

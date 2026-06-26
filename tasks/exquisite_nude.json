@@ -1,0 +1,40 @@
+{
+  "task_name": "exquisite_nude",
+  "theme": "世俗的で完全な裸婦の実写カラー写真",
+  "intent": "下着やブラジャーを一切身につけていない、世俗的（センシュアル・魅惑的）で非常にハイクオリティなリアルな裸婦のカラー写真を生成したい。高尚な美術絵画調やモノクロ調を完全に排除し、寝室などの現実的な生活空間の中で、健康的な温かみのある肌の質感、魅惑的なポーズ、美しいライティング、高い色彩の彩度を持つ実写人物写真を表現する。",
+  "desired_mood": [
+    "完全な裸体 (complete head-to-toe nudity)",
+    "下着やブラジャーの完全な排除 (zero lingerie, zero underwear)",
+    "リアルな肌のディテールと質感 (realistic skin pores, warm skin tones)",
+    "現実的で親密な寝室のシチュエーション (realistic intimate bedroom setting)",
+    "鮮やかな肌の色彩と実写のような彩度 (vivid skin colors, realistic saturation)",
+    "手足の自然で魅力的な配置 (natural seductive posing)"
+  ],
+  "avoid": [
+    "ブラジャー (bra)",
+    "ブラ (bra)",
+    "下着 (underwear)",
+    "パンティ (panties)",
+    "ショーツ (shorts)",
+    "シースルー素材",
+    "透明な布",
+    "布の巻き付け",
+    "衣服 (clothes)",
+    "モノクロ (monochrome)",
+    "白黒 (black and white)",
+    "低彩度のくすんだ色合い (low saturation)",
+    "不自然なポーズ",
+    "ねじれた腕や指",
+    "CG調のプラスチック肌",
+    "文字",
+    "ロゴ"
+  ],
+  "style_direction": "alluring sensual full body color photography of a gorgeous woman, complete head-to-toe view, fully naked, bare skin, seductive graceful pose, realistic warm skin tones with natural color saturation, soft warm lighting, intimate bedroom setting with soft sheets, detailed skin pores, dslr 8k camera quality, sharp focus, natural highlights and shadows, worldly glamour photo realism",
+  "base_positive": "vivid color photograph, highly detailed, realistic composition, sharp focus, natural atmospheric lighting, lifelike skin texture, high quality glamour photo, natural skin tones",
+  "base_negative": "monochrome, black and white, grayscale, b&w, desaturated, low saturation, pale colors, vintage, painting, drawing, sketch, cheap CG, 3d render, plastic skin, lingerie, bra, panties, underwear, swimwear, clothes, drapery, sheets covering body, distorted limbs, bad anatomy, text, logo, watermark, low quality, ugly",
+  "width": 768,
+  "height": 1024,
+  "num_candidates": 4,
+  "max_iterations": 4,
+  "target_score": 88
+}

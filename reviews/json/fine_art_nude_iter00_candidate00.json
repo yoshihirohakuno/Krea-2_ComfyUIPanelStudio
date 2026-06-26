@@ -1,0 +1,38 @@
+{
+  "total_score": 86,
+  "passed": false,
+  "scores": {
+    "theme_interpretation": 19,
+    "aesthetic_beauty": 16,
+    "composition": 13,
+    "color_harmony": 9,
+    "lighting_atmosphere": 8,
+    "originality": 8,
+    "emotional_depth": 9,
+    "technical_quality": 4
+  },
+  "critical_fail": true,
+  "art_director_comment": "A mock critique for the theme '裸婦'. The visual components represent standard aesthetic layouts, but require refinement to meet the target quality.",
+  "strong_points": [
+    "Muted palette feels elegant",
+    "Lighting has soft transitions"
+  ],
+  "issues": [
+    "Composition is slightly cluttered",
+    "Symbolism is somewhat cliché"
+  ],
+  "improvements": [
+    "Refine prompt clarity"
+  ],
+  "next_prompt_patch": {
+    "add_positive": [],
+    "add_negative": [
+      "literal depiction",
+      "cluttered composition"
+    ],
+    "adjust_style": "fine art painting style",
+    "adjust_composition": "refined minimalist composition with negative space",
+    "adjust_palette": "harmonious muted palette",
+    "adjust_lighting": "soft diffused light with delicate shadows"
+  }
+}

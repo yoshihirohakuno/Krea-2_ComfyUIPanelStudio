@@ -1,0 +1,28 @@
+comfyui:
+  base_url: "http://127.0.0.1:8188"
+  client_id: "beauty_art_agent"
+
+ollama:
+  base_url: "http://127.0.0.1:11434"
+  text_model: "llama3"
+  vision_model: "llava"
+
+gemini:
+  model_name: "gemini-2.5-flash"
+  use_gemini: false
+
+output:
+  dir: "output"
+  generated: "output/generated"
+  selected: "output/selected"
+  rejected: "output/rejected"
+  best: "output/best"
+
+reviews:
+  dir: "reviews"
+  json: "reviews/json"
+  markdown: "reviews/markdown"
+
+logs:
+  dir: "logs"
+  file: "logs/run.log"

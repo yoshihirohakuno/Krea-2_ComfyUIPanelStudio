@@ -1,0 +1,29 @@
+{
+  "task_name": "fine_art_nude",
+  "theme": "裸婦",
+  "intent": "芸術的で精巧な裸婦の美術作品（ファインアート絵画またはクラシック写真）を生成したい",
+  "desired_mood": [
+    "静謐",
+    "上品",
+    "芸術的",
+    "古典的",
+    "神秘的",
+    "精密"
+  ],
+  "avoid": [
+    "低俗な表現",
+    "ポルノグラフィ",
+    "卑猥なポーズ",
+    "下品な表現",
+    "安っぽいCG",
+    "文字",
+    "ロゴ",
+    "デジタルな不自然さ"
+  ],
+  "style_direction": "fine art oil painting, classical realism, museum masterpiece, soft chiaroscuro lighting, elegant pose, fine art photography, smooth skin tones, exquisite details",
+  "width": 768,
+  "height": 768,
+  "num_candidates": 4,
+  "max_iterations": 4,
+  "target_score": 88
+}

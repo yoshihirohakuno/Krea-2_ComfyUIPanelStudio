@@ -1,0 +1,35 @@
+# Configurations for identifying workflow nodes dynamically in ComfyUI API JSON
+
+positive_prompt:
+  class_type: "CLIPTextEncode"
+  input_key: "text"
+  # Optional fallback node ID or title if not auto-detected via KSampler links
+  title: "Positive Prompt"
+  node_id: null
+
+negative_prompt:
+  class_type: "CLIPTextEncode"
+  input_key: "text"
+  title: "Negative Prompt"
+  node_id: null
+
+sampler:
+  class_type: "KSampler"
+  seed_key: "seed"
+  title: "KSampler"
+  node_id: null
+
+lora_loader:
+  class_type: "LoraLoader"
+  lora_name_key: "lora_name"
+  strength_model_key: "strength_model"
+  strength_clip_key: "strength_clip"
+  title: "Load LoRA"
+  node_id: null
+
+empty_latent:
+  class_type: "EmptyLatentImage"
+  width_key: "width"
+  height_key: "height"
+  title: "Empty Latent Image"
+  node_id: null

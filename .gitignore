@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+
+# App Config & Logs
+logs/
+*.log
+.env
+
+# Generated Web Outputs
+web/outputs/*.png
+web/outputs/*.jpg
+web/outputs/*.webp
+!web/outputs/.gitkeep
+
+# IDEs
+.vscode/
+.idea/

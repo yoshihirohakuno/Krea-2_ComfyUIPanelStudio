@@ -1,0 +1,41 @@
+{
+  "total_score": 90,
+  "scores": {
+    "theme_interpretation": 20,
+    "aesthetic_beauty": 15,
+    "composition": 10,
+    "color_harmony": 10,
+    "lighting_atmosphere": 10,
+    "originality": 10,
+    "emotional_depth": 10,
+    "technical_quality": 5
+  },
+  "critical_fail": false,
+  "art_director_comment": "コメント文",
+  "strong_points": [
+    "良かった点1",
+    "良かった点2"
+  ],
+  "issues": [
+    "改善が必要な点1",
+    "改善が必要な点2"
+  ],
+  "improvements": [
+    "次回プロンプトへの具体的な改善指示1",
+    "次回プロンプトへの具体的な改善指示2"
+  ],
+  "next_prompt_patch": {
+    "add_positive": [
+      "追加したいポジティブワード1",
+      "追加したいポジティブワード2"
+    ],
+    "add_negative": [
+      "追加したいネガティブワード1"
+    ],
+    "adjust_style": "スタイルの調整（例：fine art photography, minimal sketchなど）",
+    "adjust_composition": "構図の調整",
+    "adjust_palette": "色調の調整",
+    "adjust_lighting": "光の調整"
+  },
+  "passed": true
+}

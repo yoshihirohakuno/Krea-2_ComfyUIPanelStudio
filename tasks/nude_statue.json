@@ -1,0 +1,27 @@
+{
+  "task_name": "nude_statue",
+  "theme": "裸婦像",
+  "intent": "彫刻としての美しさをテーマにした裸婦の石像・大理石像アート画像を生成したい",
+  "desired_mood": [
+    "静謐",
+    "クラシック",
+    "上品",
+    "大理石の質感",
+    "荘厳",
+    "詩的"
+  ],
+  "avoid": [
+    "低俗な表現",
+    "写真的なリアルな裸体",
+    "文字",
+    "ロゴ",
+    "安っぽいCG",
+    "グロテスク"
+  ],
+  "style_direction": "fine art sculpture, classical marble statue, gallery quality, museum art, soft lighting",
+  "width": 768,
+  "height": 768,
+  "num_candidates": 4,
+  "max_iterations": 4,
+  "target_score": 85
+}

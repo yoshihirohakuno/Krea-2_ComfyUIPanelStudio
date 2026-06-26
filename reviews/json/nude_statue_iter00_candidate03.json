@@ -1,0 +1,39 @@
+{
+  "total_score": 90,
+  "scores": {
+    "theme_interpretation": 20,
+    "aesthetic_beauty": 15,
+    "composition": 10,
+    "color_harmony": 10,
+    "lighting_atmosphere": 10,
+    "originality": 10,
+    "emotional_depth": 10,
+    "technical_quality": 5
+  },
+  "critical_fail": false,
+  "art_director_comment": "この作品は、テーマを深く披露していることから始まります。美しさやバランスが優れており、クラシックなアート風格で表現されています。構図は簡単であり、主体の形を強調することに成功しています。色調も優れておりが、次回プロンプトへの改善指示が必要です。",
+  "strong_points": [
+    "テーマは深く披露されている",
+    "クラシックなアート風格で表現されています"
+  ],
+  "issues": [
+    "次回プロンプトへの改善指示が必要です。"
+  ],
+  "improvements": [
+    "次回プロンプトへの改善指示1: 色調をより深く調整して、次回プロンプトへの改善指示2: 光の調整を行います。"
+  ],
+  "next_prompt_patch": {
+    "add_positive": [
+      "次回プロンプトへの追加ポジティブワード1: 色調による感情の強調",
+      "次回プロンプトへの追加ポジティブワード2: 光の調整で表現された美しさ"
+    ],
+    "add_negative": [
+      "次回プロンプトへの追加ネガティブワード1: 構図によるバランスの改善"
+    ],
+    "adjust_style": "次回プロンプトへの調整：fine art photography",
+    "adjust_composition": "次回プロンプトへの調整：構図の調整",
+    "adjust_palette": "次回プロンプトへの調整：色調の調整",
+    "adjust_lighting": "次回プロンプトへの調整：光の調整"
+  },
+  "passed": true
+}

@@ -1,0 +1,32 @@
+{
+  "task_name": "quiet_strength",
+  "theme": "静けさの中にある強さ",
+  "intent": "美しさをテーマにしたアート画像を生成したい",
+  "desired_mood": [
+    "静謐",
+    "上品",
+    "余白",
+    "内面的な強さ",
+    "詩的"
+  ],
+  "avoid": [
+    "説明的すぎる表現",
+    "文字",
+    "ロゴ",
+    "過度に派手",
+    "安っぽいファンタジー",
+    "ホラー",
+    "過密な構図"
+  ],
+  "style_direction": "fine art, poetic, elegant, minimal, atmospheric",
+  "width": 768,
+  "height": 768,
+  "num_candidates": 4,
+  "max_iterations": 4,
+  "target_score": 85,
+  "lora": {
+    "name": "warmpastel",
+    "trigger": "muted minimalist sketch style",
+    "strength": 0.8
+  }
+}
